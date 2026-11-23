@@ -126,6 +126,17 @@ const { data: repsTrend, refresh: refreshReps } = useFetch<MaxWeightResponse>('/
   default: () => ({ series: [] }),
 })
 
+// 自重の筋ボリューム推移（日次の全セット合計回数）。
+const { data: repsVolumeTrend, refresh: refreshRepsVolume } = useFetch<MaxWeightResponse>(
+  () => `/api/exercise/${exerciseId.value}/reps-volume`,
+  {
+    query: computed(() => ({ from: fromDate.value })),
+    immediate: !!exerciseId.value && isBodyweight.value,
+    watch: false,
+    default: () => ({ series: [] }),
+  },
+)
+
 // 実施時間推移（日次・有酸素のみ。合計分・専用エンドポイント）。
 const { data: durationTrend, refresh: refreshDuration } = useFetch<MaxWeightResponse>(
   () => `/api/exercise/${exerciseId.value}/duration`,
@@ -145,6 +156,7 @@ function refreshTrends() {
   }
   if (isBodyweight.value) {
     refreshReps()
+    refreshRepsVolume()
     return
   }
   refreshMax()
@@ -472,13 +484,22 @@ async function saveMemo() {
       </div>
     </template>
 
-    <!-- 推移グラフ（自重＝最大回数） -->
-    <div v-else-if="isBodyweight" class="chart-box">
-      <h2>最大回数の推移</h2>
-      <ClientOnly>
-        <LineChart :series="repsTrend?.series ?? []" x-type="day" unit="回" />
-      </ClientOnly>
-    </div>
+    <!-- 推移グラフ（自重＝合計回数ボリューム＋最大回数） -->
+    <template v-else-if="isBodyweight">
+      <div class="chart-box">
+        <h2>筋ボリューム推移</h2>
+        <ClientOnly>
+          <LineChart :series="repsVolumeTrend?.series ?? []" x-type="day" unit="回" />
+        </ClientOnly>
+      </div>
+
+      <div class="chart-box">
+        <h2>最大回数の推移</h2>
+        <ClientOnly>
+          <LineChart :series="repsTrend?.series ?? []" x-type="day" unit="回" />
+        </ClientOnly>
+      </div>
+    </template>
 
     <!-- 推移グラフ（有酸素＝実施時間） -->
     <div v-else class="chart-box">
