@@ -14,6 +14,7 @@
 - ブラウザに出るのは `SUPABASE_URL` と **anon キー**だけ。RLS が全テーブル有効なので anon でも「自分の行」しか触れない。
 - **service-role キーは絶対にクライアントへ出さない**。`runtimeConfig`（`public` ではない側）に置き、`server/api` 内でのみ使用。
 - **OpenAI APIキーもクライアントへ出さない**。ブラウザはNitroの月まとめ生成APIだけを呼ぶ。API利用不能時は標準文章へフォールバックする。
+- Vercelで`OPENAI_API_KEY`を追加・更新した場合は、Productionを再デプロイして新しい環境変数を反映する。
 - 集計エンドポイントは原則 **ユーザーJWTを引き継いだクライアント**（`serverSupabaseClient`）で view/RPC を呼び、RLS を効かせる（api.md §2）。service-role は本当に必要な管理操作に限定。
 
 ### `@nuxtjs/supabase` / runtimeConfig 設定イメージ（実装フェーズ）
