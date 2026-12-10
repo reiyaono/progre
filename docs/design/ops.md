@@ -7,10 +7,13 @@
 | `SUPABASE_URL` | Supabase プロジェクトURL | 可 | `@nuxtjs/supabase` `url` |
 | `SUPABASE_KEY` | **anon** public key | **可** | `@nuxtjs/supabase` `key`（公開設定） |
 | `SUPABASE_SERVICE_ROLE_KEY` | **service-role** key（RLSバイパス） | **不可** | `runtimeConfig`（サーバのみ・`server/api`） |
+| `OPENAI_API_KEY` | 月まとめ文章生成 | **不可** | `runtimeConfig`（サーバのみ） |
+| `OPENAI_MODEL` | 月まとめに使うモデル（既定 `gpt-6-luna`） | **不可** | `runtimeConfig`（サーバのみ） |
 
 ### キー切り分けの原則
 - ブラウザに出るのは `SUPABASE_URL` と **anon キー**だけ。RLS が全テーブル有効なので anon でも「自分の行」しか触れない。
 - **service-role キーは絶対にクライアントへ出さない**。`runtimeConfig`（`public` ではない側）に置き、`server/api` 内でのみ使用。
+- **OpenAI APIキーもクライアントへ出さない**。ブラウザはNitroの月まとめ生成APIだけを呼ぶ。API利用不能時は標準文章へフォールバックする。
 - 集計エンドポイントは原則 **ユーザーJWTを引き継いだクライアント**（`serverSupabaseClient`）で view/RPC を呼び、RLS を効かせる（api.md §2）。service-role は本当に必要な管理操作に限定。
 
 ### `@nuxtjs/supabase` / runtimeConfig 設定イメージ（実装フェーズ）

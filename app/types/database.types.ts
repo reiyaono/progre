@@ -133,6 +133,36 @@ export type Database = {
           },
         ]
       }
+      monthly_advice: {
+        Row: {
+          advice: Json
+          generated_at: string
+          id: string
+          model: string
+          month: string
+          summary_hash: string
+          user_id: string
+        }
+        Insert: {
+          advice: Json
+          generated_at?: string
+          id?: string
+          model: string
+          month: string
+          summary_hash: string
+          user_id: string
+        }
+        Update: {
+          advice?: Json
+          generated_at?: string
+          id?: string
+          model?: string
+          month?: string
+          summary_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       place: {
         Row: {
           created_at: string
@@ -709,6 +739,7 @@ export type Database = {
       }
       fn_delete_exercise_entry: { Args: { p_we: string }; Returns: undefined }
       fn_delete_set: { Args: { p_set: string }; Returns: undefined }
+      fn_monthly_summary: { Args: { p_month: string }; Returns: Json }
       fn_overloaded_report: {
         Args: { p_week: string }
         Returns: {
@@ -862,4 +893,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

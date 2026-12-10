@@ -55,5 +55,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // service-role はサーバ専用。public ではない側に置き server/api でのみ使用（ops.md §1）。
     supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    // OpenAI は月まとめ文の生成にのみ利用。どちらも public へ出さない。
+    openaiApiKey: process.env.OPENAI_API_KEY,
+    openaiModel: process.env.OPENAI_MODEL || 'gpt-6-luna',
   },
 })

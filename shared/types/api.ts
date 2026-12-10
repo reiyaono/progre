@@ -79,3 +79,62 @@ export interface OverloadedResponse {
   week: string // 正規化済みの週開始日（日曜）
   rows: OverloadedRow[]
 }
+
+// ---- 月まとめ ---------------------------------------------------------------
+export interface MonthlyMetrics {
+  workoutDays: number
+  previousWorkoutDays: number
+  setCount: number
+  previousSetCount: number
+  totalVolume: number
+  previousTotalVolume: number
+  cardioSeconds: number
+  bodyweightReps: number
+}
+
+export interface MonthlyBodyPart {
+  name: string
+  color: string
+  days: number
+  sets: number
+  volume: number
+}
+
+export interface MonthlyTopExercise {
+  name: string
+  days: number
+  sets: number
+  volume: number
+}
+
+export interface MonthlyPersonalBest {
+  exerciseName: string
+  metric: '最大重量' | '最大回数'
+  value: number
+}
+
+export interface MonthlySummary {
+  month: string
+  metrics: MonthlyMetrics
+  bodyParts: MonthlyBodyPart[]
+  topExercises: MonthlyTopExercise[]
+  personalBests: MonthlyPersonalBest[]
+  inactiveBodyParts: string[]
+  notes: string[]
+}
+
+export interface MonthlyAdvice {
+  overview: string
+  achievements: string
+  improvements: string
+  nextActions: string
+}
+
+export interface MonthlyResponse {
+  summary: MonthlySummary
+  advice: MonthlyAdvice
+  adviceSource: 'ai' | 'rule'
+  generatedAt: string | null
+  aiAvailable: boolean
+  warning?: string
+}

@@ -36,10 +36,13 @@
 | ダッシュボード② 種目別最大重量推移 | 日次max | `GET server/api/dashboard/max-weight` | `v_exercise_max_weight` |
 | ダッシュボード③ OVERLOADED | 今週vs先週 | `GET server/api/dashboard/overloaded?week=[date]` | `fn_overloaded_report` |
 | ダッシュボード④ 推定1RM推移 | 日次Epley | `GET server/api/dashboard/est-1rm` | `v_exercise_est_1rm` |
+| 月まとめ | 月間実績・前月比較・AIキャッシュ | `GET server/api/monthly/[month]` | `fn_monthly_summary` / `monthly_advice` |
+| 月まとめ文章生成 | OpenAI生成・保存（再生成可） | `POST server/api/monthly/[month]/advice` | Responses API / `monthly_advice` |
 | 種目マスタ CRUD | 種目/部位/方法（方法の固定アイコンキーを含む） | SDK直＋RLS | exercise / body_part / training_method |
 | 記録 CRUD | workout/we/set 作成・編集・削除 | SDK直＋RLS（＋下記トランザクション） | workout / workout_exercise / workout_set |
 
 - 集計系GETは期間/部位/種目で絞り込み（クエリパラメータ）。既定 直近12週（§9.2）。
+- 月まとめは `YYYY-MM` を受け取り、SQL RPCが集計したJSONだけをAIへ渡す。生のセット行やユーザー識別子は外部送信しない。
 
 ## 4. バリデーション・整合の方針
 
